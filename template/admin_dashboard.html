@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WTFix Admin Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            background: #263b5e;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .logout { background: #a83232; }
+
+        .summary {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .search {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search input {
+            padding: 10px;
+            width: 280px;
+            max-width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1100px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #263b5e;
+            color: white;
+        }
+
+        tr:hover { background: #f7f9fc; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>WTFix Admin Dashboard</h1>
+            <p>Employee Bottleneck Submissions</p>
+        </div>
+
+        <div class="actions">
+            <a href="{{ url_for('export_excel') }}" class="btn">
+                Download Excel
+            </a>
+
+            <a href="{{ url_for('admin_logout') }}" class="btn logout">
+                Logout
+            </a>
+        </div>
+    </div>
+
+    <div class="summary">
+        <h2>Total Submissions: {{ responses|length }}</h2>
+    </div>
+
+    <form method="GET" action="{{ url_for('admin_dashboard') }}" class="search">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search name or SAP ID"
+            value="{{ search }}"
+        >
+        <button class="btn" type="submit">Search</button>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn">Reset</a>
+    </form>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>SAP ID</th>
+                    <th>Bottleneck</th>
+                    <th>Core Issue</th>
+                    <th>Occurrence</th>
+                    <th>Workaround</th>
+                    <th>Bypass Method</th>
+                    <th>Hours Saved</th>
+                    <th>Game Changer</th>
+                    <th>Submitted At</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in responses %}
+                <tr>
+                    <td>{{ row.id }}</td>
+                    <td>{{ row.name }}</td>
+                    <td>{{ row.sap_id }}</td>
+                    <td>{{ row.bottleneck }}</td>
+                    <td>{{ row.core_issue }}</td>
+                    <td>{{ row.occurrence }}</td>
+                    <td>{{ row.workaround }}</td>
+                    <td>{{ row.bypass_method or "-" }}</td>
+                    <td>{{ row.time_saved_hours if row.time_saved_hours is not none else "-" }}</td>
+                    <td>{{ row.game_changer_rating or "-" }}</td>
+                    <td>{{ row.created_at }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="11">No submissions found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

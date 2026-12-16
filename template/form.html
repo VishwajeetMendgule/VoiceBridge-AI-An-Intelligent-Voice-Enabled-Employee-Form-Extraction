@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WTFix – Employee Bottleneck Feedback Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<main class="page">
+
+    <!-- ============ LEFT: BRAND PANEL ============ -->
+    <aside class="hero">
+        <div class="logo">
+            <span class="logo-wt">WT</span><span class="logo-fix">Fix</span>
+            <span class="logo-bulb">💡</span>
+        </div>
+        <p class="tagline">Innovate &bull; Improve &bull; Excel</p>
+
+        <h1 class="hero-title">Let’s <em>fix</em><br>what slows you down!</h1>
+        <p class="hero-text">Share your problems and help us build a more productive workplace.</p>
+
+        <ul class="hero-points">
+            <li><span>🚀</span>Your Voice<br>Drives Change</li>
+            <li><span>👥</span>Together<br>We Improve</li>
+            <li><span>📈</span>A More<br>Productive You</li>
+        </ul>
+    </aside>
+
+    <!-- ============ RIGHT: FORM CARD ============ -->
+    <section class="card">
+
+        <header class="card-header">
+            <div class="wave-icon">🎙</div>
+            <div>
+                <h2>Share Your Challenges, Shape Better Workflows</h2>
+                <p>Speak up. Help us improve.</p>
+            </div>
+        </header>
+
+        <div class="card-body">
+
+            <!-- Voice box -->
+            <div class="voice-box">
+                <button type="button" id="micBtn" class="mic-button" aria-label="Start or stop recording">🎤</button>
+
+                <div class="voice-text">
+                    <h3>Speak Your Feedback</h3>
+                    <p>Click the microphone and tell us about the issue you face
+                       (e.g., tool, process, or approval delays).</p>
+                </div>
+
+                <div class="voice-state">
+                    <span class="dot"></span>
+                    <span id="speechStatus">Ready to listen</span>
+                    <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+            </div>
+
+            <div class="lang-row">
+                <label for="language">Speech language</label>
+                <select id="language">
+                    <option value="en-IN">English (India)</option>
+                    <option value="hi-IN">Hindi</option>
+                    <option value="mr-IN">Marathi</option>
+                </select>
+            </div>
+
+            <textarea id="transcript" rows="3"
+                      placeholder="Your speech will appear here. You can also type or edit it."></textarea>
+
+            <button type="button" id="extractBtn" class="extract-button">
+                ✦ Extract Form Answers
+            </button>
+
+            <p id="extractStatus" class="status"></p>
+
+            <!-- Form -->
+            <form id="employeeForm" class="grid">
+
+                <div class="field">
+                    <label for="name"><span class="ico">👤</span>1. Name <b>*</b></label>
+                    <input type="text" id="name" placeholder="Enter your name">
+                </div>
+
+                <div class="field">
+                    <label for="sapId"><span class="ico">🪪</span>2. SAP ID <b>*</b></label>
+                    <input type="text" id="sapId" placeholder="Enter SAP ID">
+                </div>
+
+                <div class="field">
+                    <label for="bottel_neck"><span class="ico">⚙</span>3. What kind of bottleneck is this? <b>*</b></label>
+                    <select id="bottel_neck">
+                        <option value="">Select bottleneck</option>
+                        <option>Workstream</option>
+                        <option>Software / Tool</option>
+                        <option>Communication</option>
+                        <option>Process / Approvals</option>
+                        <option>Policy / Hardware</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="core_issue"><span class="ico">⚠</span>4. What is the core issue and where does it occur? <b>*</b></label>
+                    <textarea id="core_issue" rows="3"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="occurrence"><span class="ico">📅</span>5. How often does it occur? <b>*</b></label>
+                    <select id="occurrence">
+                        <option value="">Select frequency</option>
+                        <option>Daily</option>
+                        <option>Weekly</option>
+                        <option>Monthly cycle</option>
+                        <option>Multiple times a day</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="workaround"><span class="ico">🔧</span>6. Is there a planned fix or workaround? <b>*</b></label>
+                    <select id="workaround">
+                        <option value="">Select status</option>
+                        <option>None / Unaddressed</option>
+                        <option>Manual Workaround Used</option>
+                        <option>Ticket Open / Stalled</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="bypass_method"><span class="ico">⇄</span>7. What do you currently do to bypass it?</label>
+                    <textarea id="bypass_method" rows="3"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="time_saved_hours"><span class="ico">⏱</span>8. Estimated time saved per week (Hours)</label>
+                    <input type="number" id="time_saved_hours" min="0" step="0.1" placeholder="Enter hours">
+                </div>
+
+                <div class="field">
+                    <label for="game_changer_rating"><span class="ico">★</span>9. Game-changer rating</label>
+                    <select id="game_changer_rating">
+                        <option value="">Select rating</option>
+                        <option>High</option>
+                        <option>Moderate</option>
+                        <option>Low</option>
+                        <option>Negligible</option>
+                    </select>
+                </div>
+
+            </form>
+
+            <button type="button" class="submit-button" id="submitBtn">➤ Submit Response</button>
+            <p id="submitStatus" class="status"></p>
+
+        </div>
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='speech.js') }}"></script>
+</body>
+</html>
